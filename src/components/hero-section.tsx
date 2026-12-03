@@ -5,6 +5,7 @@ import { ArrowRight, Check, Copy, Sparkles } from "lucide-react";
 
 import { PROFILE } from "@/data/portfolio";
 import { AsciiArt } from "@/components/ui/ascii-art";
+import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -26,19 +27,12 @@ export function HeroSection() {
       id="about"
       className="relative overflow-hidden border-b border-border/60 py-20 sm:py-28 lg:py-32"
     >
-      {/* Subtle ambient background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,hsl(var(--border)/0.35)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.35)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,#000_70%,transparent_100%)]"
-      />
+      {/* Interactive Background Ripple Effect */}
+      <BackgroundRippleEffect rows={12} cols={30} />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="pointer-events-none relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl space-y-6">
+          <div className="pointer-events-auto max-w-2xl space-y-6">
             <div className="space-y-4">
               <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-muted-foreground">
                 <Sparkles className="h-3.5 w-3.5 text-primary" />
@@ -82,7 +76,7 @@ export function HeroSection() {
           </div>
 
           {/* ASCII Art Visual */}
-          <div className="w-full shrink-0 lg:w-[400px]">
+          <div className="pointer-events-auto w-full shrink-0 lg:w-[400px]">
             <div className="overflow-hidden rounded-xl border border-border/70 bg-zinc-950 shadow-xl">
               <div className="flex items-center justify-between border-b border-white/10 px-3.5 py-2">
                 <div className="flex items-center gap-1.5">
