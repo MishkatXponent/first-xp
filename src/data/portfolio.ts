@@ -33,19 +33,19 @@ export interface SkillGroup {
 }
 
 export const PROFILE = {
-  name: "Alex Rivera",
-  initials: "AR",
+  name: "Mishkat Mahabub",
+  initials: "MM",
   role: "Senior Full-Stack & Design Engineer",
   headline: "Crafting fast, thoughtful web products from system to pixel.",
   bio: "I'm a product-minded software engineer specializing in Next.js, TypeScript, and accessible design systems. Over the past 6+ years I've helped startups and product teams ship resilient interfaces, developer tools, and AI-powered workflows.",
   location: "San Francisco, CA",
   timezone: "PST (UTC-8)",
   availability: "Open to select Q1/Q2 roles & advisory",
-  email: "alex@rivera.dev",
+  email: "mishkatmahabub2002@gmail.com",
   socials: [
-    { label: "GitHub", href: "https://github.com", handle: "@alexrivera" },
-    { label: "LinkedIn", href: "https://linkedin.com", handle: "in/alexrivera" },
-    { label: "X / Twitter", href: "https://x.com", handle: "@alexriveradev" },
+    { label: "GitHub", href: "https://github.com", handle: "@mishkatmahabub" },
+    { label: "LinkedIn", href: "https://linkedin.com", handle: "in/mishkatmahabub" },
+    { label: "X / Twitter", href: "https://x.com", handle: "@mishkatmahabub" },
   ],
   stats: [
     { label: "Years Experience", value: "6+" },
