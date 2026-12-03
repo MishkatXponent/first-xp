@@ -8,13 +8,10 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  CardBody,
+  CardContainer,
+  CardItem,
+} from "@/components/ui/3d-card";
 import {
   Dialog,
   DialogContent,
@@ -80,67 +77,90 @@ export function ProjectsSection() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {filteredProjects.map((project) => (
-            <Card
+            <CardContainer
               key={project.id}
-              onClick={() => setSelectedProject(project)}
-              className="group relative flex cursor-pointer flex-col overflow-hidden border-border/70 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+              containerClassName="py-0 w-full h-full"
+              className="w-full h-full"
             >
-              {/* Visual header strip */}
-              <div
-                className={`relative h-36 w-full overflow-hidden border-b border-border/60 bg-gradient-to-br ${project.accent} p-5`}
+              <CardBody
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
+                className="group/card relative flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-border/70 bg-card p-6 text-card-foreground transition-shadow duration-300 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:shadow-emerald-500/[0.1]"
               >
-                <div className="flex items-center justify-between">
-                  <Badge variant="secondary" className="font-mono text-xs">
-                    {project.category}
-                  </Badge>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {project.year}
-                  </span>
+                <div className="space-y-4">
+                  {/* Visual header strip */}
+                  <CardItem
+                    translateZ={60}
+                    className={`relative h-36 w-full overflow-hidden rounded-xl border border-border/60 bg-gradient-to-br ${project.accent} p-5 transition-shadow duration-200 group-hover/card:shadow-xl`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <Badge variant="secondary" className="font-mono text-xs">
+                        {project.category}
+                      </Badge>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {project.year}
+                      </span>
+                    </div>
+
+                    <div className="mt-6 flex items-center gap-2 text-muted-foreground/80">
+                      <Layers className="h-5 w-5 shrink-0" />
+                      <span className="truncate font-mono text-xs">
+                        {project.tagline}
+                      </span>
+                    </div>
+                  </CardItem>
+
+                  <CardItem
+                    translateZ={50}
+                    className="flex w-full items-start justify-between gap-2"
+                  >
+                    <h3 className="font-heading text-xl font-semibold leading-snug transition-colors group-hover/card:text-primary">
+                      {project.title}
+                    </h3>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:text-primary" />
+                  </CardItem>
+
+                  <CardItem
+                    as="p"
+                    translateZ={40}
+                    className="line-clamp-2 w-full text-sm leading-relaxed text-muted-foreground"
+                  >
+                    {project.description}
+                  </CardItem>
+
+                  <CardItem translateZ={30} className="flex w-full flex-wrap gap-1.5">
+                    {project.metrics.map((metric) => (
+                      <span
+                        key={metric}
+                        className="rounded-md bg-muted px-2 py-0.5 font-mono text-[11px] font-medium text-foreground"
+                      >
+                        {metric}
+                      </span>
+                    ))}
+                  </CardItem>
                 </div>
 
-                <div className="mt-6 flex items-center gap-2 text-muted-foreground/80">
-                  <Layers className="h-5 w-5" />
-                  <span className="font-mono text-xs truncate">
-                    {project.tagline}
-                  </span>
-                </div>
-              </div>
-
-              <CardHeader className="pb-3">
-                <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="text-xl transition-colors group-hover:text-primary">
-                    {project.title}
-                  </CardTitle>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
-                </div>
-                <CardDescription className="line-clamp-2 text-sm leading-relaxed">
-                  {project.description}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="flex-1 space-y-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.metrics.map((metric) => (
-                    <span
-                      key={metric}
-                      className="rounded-md bg-muted px-2 py-0.5 font-mono text-[11px] font-medium text-foreground"
-                    >
-                      {metric}
-                    </span>
-                  ))}
-                </div>
-              </CardContent>
-
-              <CardFooter className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.slice(0, 4).map((tech) => (
-                    <Badge key={tech} variant="outline" className="text-[11px]">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </CardFooter>
-            </Card>
+                <CardItem
+                  translateZ={20}
+                  className="mt-6 flex w-full flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-4"
+                >
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 4).map((tech) => (
+                      <Badge key={tech} variant="outline" className="text-[11px]">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardItem>
+              </CardBody>
+            </CardContainer>
           ))}
         </div>
       </div>

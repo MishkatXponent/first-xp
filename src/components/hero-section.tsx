@@ -4,9 +4,9 @@ import * as React from "react";
 import { ArrowRight, Check, Copy, MapPin, Sparkles } from "lucide-react";
 
 import { PROFILE } from "@/data/portfolio";
+import { AsciiArt } from "@/components/ui/ascii-art";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export function HeroSection() {
@@ -38,8 +38,8 @@ export function HeroSection() {
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl space-y-6">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl space-y-6">
             <div className="flex flex-wrap items-center gap-3">
               <Badge
                 variant="secondary"
@@ -100,24 +100,35 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Quick Metrics Bento Card */}
-          <Card className="w-full border-border/70 bg-card/70 backdrop-blur-sm lg:w-80 shrink-0">
-            <CardContent className="grid grid-cols-2 gap-4 p-5">
-              {PROFILE.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-lg border border-border/60 bg-background/60 p-3.5"
-                >
-                  <div className="text-2xl font-bold tracking-tight text-foreground">
-                    {stat.value}
-                  </div>
-                  <div className="mt-0.5 text-xs text-muted-foreground">
-                    {stat.label}
-                  </div>
+          {/* ASCII Art Visual */}
+          <div className="w-full shrink-0 lg:w-[400px]">
+            <div className="overflow-hidden rounded-xl border border-border/70 bg-zinc-950 shadow-xl">
+              <div className="flex items-center justify-between border-b border-white/10 px-3.5 py-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
                 </div>
-              ))}
-            </CardContent>
-          </Card>
+                <span className="font-mono text-[11px] text-zinc-400">
+                  ~/mishkat-ascii.tsx
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                  live
+                </span>
+              </div>
+              <div className="p-2">
+                <AsciiArt
+                  src="/hero-ascii.jpg"
+                  resolution={100}
+                  charset="standard"
+                  colored
+                  animationStyle="matrix"
+                  objectFit="cover"
+                  className="aspect-square w-full"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

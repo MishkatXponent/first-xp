@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" fill="none">
+  <defs>
+    <radialGradient id="coreGlow" cx="42%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="28%" stop-color="#6ee7b7" />
+      <stop offset="62%" stop-color="#38bdf8" />
+      <stop offset="88%" stop-color="#6366f1" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#312e81" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ringA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="ringB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle outer aura -->
+  <circle cx="200" cy="200" r="190" fill="url(#ambient)" />
+
+  <!-- Outer orbital rings -->
+  <ellipse cx="200" cy="200" rx="166" ry="64" transform="rotate(-24 200 200)" stroke="url(#ringA)" stroke-width="10" stroke-opacity="0.9" />
+  <ellipse cx="200" cy="200" rx="166" ry="64" transform="rotate(32 200 200)" stroke="url(#ringB)" stroke-width="8" stroke-opacity="0.85" />
+  <circle cx="200" cy="200" r="142" stroke="#6ee7b7" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.65" />
+
+  <!-- Central illuminated sphere -->
+  <circle cx="200" cy="200" r="102" fill="url(#coreGlow)" />
+
+  <!-- Faceted inner highlight arcs -->
+  <path d="M132 162 C156 116, 224 108, 266 144" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-opacity="0.9" />
+  <path d="M122 214 C146 266, 226 286, 276 244" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8" />
+  <circle cx="166" cy="158" r="22" fill="#ffffff" fill-opacity="0.92" />
+
+  <!-- Orbital nodes -->
+  <circle cx="348" cy="134" r="12" fill="#ffffff" />
+  <circle cx="54" cy="264" r="10" fill="#6ee7b7" />
+  <circle cx="328" cy="288" r="9" fill="#38bdf8" />
+  <circle cx="76" cy="112" r="8" fill="#c4b5fd" />
+</svg>
